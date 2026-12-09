@@ -13,6 +13,14 @@ description: 不知道当前情况适合哪个技能时，先问它。它是技�
 
 **流程**是一条经过技能的路径。大多数工作走一条**主流程**，两条**入口**汇入主流程，其余是独立的，或是在底层跑的词汇层。
 
+## poteto-mode 入口：要严谨的工程活
+
+需要严谨的工程工作时（修 Bug、做功能、重构、性能、发版、长时间自动跑），直接走 **poteto-mode**。它是默认入口：先按任务匹配一个 playbook（22 个：调查、修 Bug、性能、爬坡、运行时取证、功能、重构、原型、发版、自动驾驶等），开待办清单，再按步骤调用本库的其他技能和 24 条原则（见 `poteto-mode/PRINCIPLES.md`）。它和主流程不是二选一：poteto-mode 是执行层面的严谨打法，主流程是想法到上线的完整路径；做功能时 poteto-mode 的设计一步对应 spec.md、实现一步对应 tasks.md。
+
+- 只想让它按 poteto 方式做一件事，说“按 poteto 方式做”“严谨点做”即可。
+- poteto-mode 只由用户主动调用，不要自动触发。
+- 不知道 poteto-mode 里哪个 playbook 或技能合适，问它自己：它会按任务匹配。
+
 ## 主流程：想法 → 上线
 
 大多数工作走的路。有个想法，想把它做出来。
@@ -81,10 +89,53 @@ description: 不知道当前情况适合哪个技能时，先问它。它是技�
 - **teach**：分多次会话学一个概念，用当前目录做有状态的工作区。
 - **writing-for-agents**：写 agent 消费的文档的参考：技能、AGENTS.md、被指向的文档。
 
+### 调查：弄清现状再动手
+
+- **how**：想弄清一个子系统是怎么工作的，一次走读讲明白，给能直接上手的心智模型。
+- **why**：想知道某个东西为什么建成这样：从提交记录和 PR 讨论里找依据，引用作者原话，推断标成推断，记录没回答的直说。
+- **interrogate**：手里有个 diff，想让对手把它弄坏：派多个子代理从不同角度攻击，只保留跑代码证明了的发现。先 code-review 再 interrogate。
+- **blast-radius**：一个看起来很小的改动，想知道会波及什么：关键事实要跑代码证明，不能只靠断言。
+- **benchmark-checklist**：跑过 benchmark 或测了提速/回退，汇报数字之前先验一遍测量是否可信（限速器、调优、误差、重复跑、端到端相关性）。
+- **figure-it-out**：没有现成 playbook 合适时，先给任务设计一套严谨、可审计的 playbook 再动手。
+
+### 设计：动手写代码之前
+
+- **architect**：要写跨函数边界的代码之前，先把调用方用法、类型、模块形状定下来。设计大或有争议时先走 grill-with-docs 问透，定下来的形状写进 spec.md 的实现决策。
+
+### 并行：多路一起做
+
+- **arena**：对同一件非平凡产出并行做 N 个候选，再选一个底子、把其他候选的长处嫁接进去。只由用户主动调用。
+- **swarm**：派 N 个并行 worker 做不同切片或同题竞赛，收齐后汇总成一份报告。只由用户主动调用。
+
+### 写作：去 AI 味、说人话
+
+- **unslop**：清理给人看的文字里的 AI 味（中文另有中1–中10 条：黑话、套话、空话开头等）。
+- **no-comments**：评审前清理注释：删注释、修发现、给声称的约束找编码方式。
+- **technical-writing**：分层文档标准（Diátaxis 四种文档类型 + 句子规则），用于文档、RFC、readme、PR 描述、提交信息。PR 正文形状见 `pr`。
+- **no-prose**：砍掉面向 agent 的 markdown 冗余：能用代码/类型/lint/测试强制的要求就不要写成文字，剩下的过盲测。
+- **sharpen**：发送前把提示词改深而不是改大：顶级专业人士会怎么做、从什么原始材料出发、用什么方法工具、外部检查怎么验证结果。只改提示词，不做任务本身。
+- **reframe**：连自己在造什么都说不清时，先给它起名：从文件和用户自己的话出发，排出专家术语并说明每个会改变什么，借邻近领域的词并说清类比在哪失效，最后用新词重写描述。
+- **in-your-own-words**：开工前让 agent 用自己的话复述一遍目标和问题，确认理解一致再动手。
+- **bro**：把上一条消息用 plain 的人话重说一遍，不带术语。
+
+### 工作流与复盘
+
+- **show-me-your-work**：要一条可审查的决策链：把决策记到一个可提交的 tsv 日志里。
+- **reflect**：一个长任务落地后，把它的配方沉淀成技能改动（接受/拒绝/待办三栏，用户点头后再改）。retro 是提改进 agent 环境的建议，reflect 是改技能本身。
+- **correct**：老在同一个地方纠 agent 的错：从历史里挖错误类型，在最高层面修掉（先架构、再类型/lint/CI、再测试、最后文档），并维护“规则—执行手段”对照表。
+- **recall**：开始或恢复工作时，从聊天记录和共享记录里重建最近上下文，交回一份紧凑的现状简报。
+- **ketchup**：要一份“自你上一条消息后这个会话里变了什么”的简报：说人话、等你拍板的事逐项列出、能直接从回复里决定。
+- **create-verification-skill**：项目里没有脚本化的办法证明应用行为时，生成一个项目本地的验证技能，含功能地图。不限语言平台。
+- **maintain-verification-skill**：验证技能的功能地图和应用脱节时更新：先看源码、再跑一次 live，至多一个 PR 的已证实修正。
+- **automate-me**：想要一个属于自己的 -mode 技能：按你实际的工作方式起草一个。
+
 ## 前置条件
 
 **setup-muse-skills**：第一次跑工程流程之前先配好：issue tracker、文档布局，以及本技能库假设的其它配置。自定义 issue tracker 也可以。
 
 ## 暂未引入的技能
 
-以下技能不在本技能库里，路由时不要推荐它们；如果情况确实需要，说明暂未覆盖，并给出最接近的替代做法：triage、wayfinder、wizard、to-tickets、to-questionnaire、wait-what、grilling。其中 to-tickets 的位置由 SDD 的 tasks.md 顶替：spec 拆任务直接写 tasks.md，不经过 to-tickets。
+以下技能不在本技能库里，路由时不要推荐它们；如果情况确实需要，说明暂未覆盖，并给出最接近的替代做法：
+
+- mattpocock 版暂缓：triage、wayfinder、wizard、to-tickets、to-questionnaire、wait-what、grilling。其中 to-tickets 的位置由 SDD 的 tasks.md 顶替：spec 拆任务直接写 tasks.md，不经过 to-tickets。
+- pstack 版暂缓：ketchup-video（生成视频）、create-formal-verification-skill、maintain-formal-verification-skill（形式化验证，太重）、statechart（TLA+/Lean 证明，太专）、make-bot-ui（Grok Bot 专属）、typescript-best-practices（TypeScript 专属）、setup-pstack（按角色选模型，Muse 单模型不成立；等换多模型环境或 pstack 角色技能齐了再补）、poteto-help（路由功能已并入本技能，不单列）。
