@@ -53,7 +53,7 @@ disable-model-invocation: true
 
 报告最后加一个**首选推荐**：先攻哪一个、为什么。
 
-**领域用 `GLOSSARY.md` 的词汇，架构用 `codebase-design` 的词汇。** 如果 `GLOSSARY.md` 里定义了“订单”，就说“订单接入模块”，不要说“那个 FooBarHandler”，也不要说“订单服务”。
+如果 `GLOSSARY.md` 里定义了“订单”，就说“订单接入模块”，不要说“那个 FooBarHandler”，也不要说“订单服务”。
 
 **ADR 冲突**：如果某个候选方案和已有 ADR 冲突，只有在摩擦真实到值得重开 ADR 时才提出来，并在卡片里明确标出（比如一条警告：“与 ADR-0007 冲突，但值得重开，因为……”）。不要把 ADR 禁止的每个理论重构都列出来。
 

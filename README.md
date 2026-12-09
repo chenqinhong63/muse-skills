@@ -52,7 +52,7 @@
 
 **pstack 版（26）**
 
-- 模式与并行（3）：poteto-mode（含 22 个 playbook，见 `poteto-mode/PLAYBOOKS.md`；24 条原则见 `poteto-mode/PRINCIPLES.md`）、arena、swarm
+- 模式与并行（3）：poteto-mode（22 个 playbook 在 `poteto-mode/playbooks/`，各一个文件、只读用到的那一个；24 条原则在 `poteto-mode/principles/`，索引见 `poteto-mode/PRINCIPLES.md`）、arena、swarm
 - 调查与设计（7）：interrogate、architect、how、why、blast-radius、benchmark-checklist、figure-it-out
 - 写作与质量（8）：unslop、no-comments、technical-writing、no-prose、sharpen、reframe、in-your-own-words、bro
 - 工作流与验证（8）：show-me-your-work、reflect、correct、recall、ketchup、create-verification-skill、maintain-verification-skill、automate-me
