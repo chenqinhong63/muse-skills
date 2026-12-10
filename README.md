@@ -18,6 +18,7 @@
 | 把讨论整理成规格 | `to-spec`（输出到 SDD 的 spec.md / tasks.md） |
 | 按规格实施一小块 | `implement`（收尾做 code-review） |
 | 整份 spec 一次做完 | `implement-spec` |
+| 把代码部署到服务器上线 | `deploy`（备份、串行构建、验证、回滚） |
 | 先写测试再写代码 | `tdd`（红绿重构；修 Bug 时先写失败的回归测试） |
 | 程序坏了、报错、变慢 | `diagnosing-bugs`（六阶段诊断） |
 | 审一段改动 | `code-review`（规范 + 规格双轴）；想让对手弄坏它再审 `interrogate` |
@@ -44,7 +45,7 @@
 | 想要自己的 -mode 技能 | `automate-me` |
 | 第一次在仓库里用这套技能 | `setup-muse-skills`（每个仓库跑一次） |
 
-## 技能清单（47 个）
+## 技能清单（48 个）
 
 **mattpocock 版（20）**
 
@@ -59,9 +60,10 @@
 - 写作与质量（8）：unslop、no-comments、technical-writing、no-prose、sharpen、reframe、in-your-own-words、bro
 - 工作流与验证（8）：show-me-your-work、reflect、correct、recall、ketchup、create-verification-skill、maintain-verification-skill、automate-me
 
-**muse-active-learning 版（1）**
+**Muse 原创（2）**
 
 - 主动学习（1）：muse-active-learning（v2，2026-12-10：触发具体化、来源分级、试用验证门、数据不足停下不编、升级改走 automate-me；上游的 skill-creator 是 Claude Code 专属，已去掉）
+- 部署（1）：deploy（2026-12-10：合成自 rsc-harness deployment、apex-unified deployment-patterns、shenzjd docker-build-deploy 三份上游 + 企知枢两次实战部署验证）
 
 **暂未引入**：mattpocock 版 triage、wayfinder、wizard、to-tickets、to-questionnaire、wait-what、grilling；pstack 版 ketchup-video、create-formal-verification-skill、maintain-formal-verification-skill、statechart、make-bot-ui、typescript-best-practices、setup-pstack（按角色选模型，Muse 单模型不成立）、poteto-help（路由已并入 ask-muse）。
 
@@ -86,5 +88,6 @@
 - 上游一：[mattpocock/skills](https://github.com/mattpocock/skills)，作者 Matt Pocock，MIT License。
 - 上游二：[pstack](https://github.com/cursor/plugins/tree/main/pstack)，作者 Lauren Tan，MIT License。
 - 上游三：[muse-active-learning](https://github.com/shuo4476-ship-it/muse-active-learning)，作者 shuo4476-ship-it，MIT License，2026-12-06 提交 8b8d42c。
+- deploy 的上游：[ericrisco/rsc-harness/skills/deployment](https://github.com/ericrisco/rsc-harness/tree/main/skills/deployment)，MIT License，2026-11-25；[lhbsaa/apex-unified/skills/deployment-patterns](https://github.com/lhbsaa/apex-unified/tree/master/skills/deployment-patterns)，MIT License；[wu529778790/shenzjd-skills/docker-build-deploy](https://github.com/wu529778790/shenzjd-skills/tree/main/docker-build-deploy)，MIT License，2026-08-12。
 - 本仓库是改编作品：中文翻译、按 Muse 重组、精简、去重合并、对接 SDD，同样按 MIT License 发布。每个技能文件开头都注明了来源；tdd、teach 两份注明了双方来源。
 - 改编方式说明：mattpocock、pstack 两家只通过公开页面阅读上游纯文本，没有原样复制上游文件；可执行命令、脚本、钩子一律没有复现。muse-active-learning 是例外：按 MIT 许可原样引入（提交 621aad9），再升级为 v2，文件头注明了上游、版本和改动点。
